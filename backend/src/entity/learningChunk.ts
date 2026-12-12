@@ -1,4 +1,11 @@
-import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryGeneratedColumn, type Relation } from "typeorm";
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from "typeorm";
 import { Learning } from "./learning.js";
 
 @Entity()
@@ -15,6 +22,6 @@ export class LearningChunk {
     onDelete: "CASCADE",
   })
   learning: Relation<Learning>;
-    @CreateDateColumn()
+  @CreateDateColumn()
   createdAt: Date;
 }

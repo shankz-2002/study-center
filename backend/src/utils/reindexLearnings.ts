@@ -3,7 +3,7 @@ import "dotenv/config";
 
 import { AppDataSource } from "../database/config.js";
 import { Learning } from "../entity/learning.js";
-import { ingestLearning } from "../service/learningIngestion.service.js";
+import { learningAssistantService } from "../service/learningAssistant.service.js";
 
 const reindexLearnings = async () => {
   try {
@@ -32,7 +32,7 @@ const reindexLearnings = async () => {
       );
 
       try {
-        await ingestLearning(learning.id);
+        await learningAssistantService.ingestLearning(learning.id);
 
         successful++;
       } catch (error) {
