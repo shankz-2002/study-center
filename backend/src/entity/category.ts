@@ -24,8 +24,10 @@ export class Category {
   @CreateDateColumn()
   createdAt: Date;
 
-  @ManyToOne(() => Fields, (field) => field.categories)
-  field: Relation<Fields>;
+ @ManyToOne(() => Fields, (field) => field.categories, {
+  onDelete: "CASCADE",
+})
+field: Relation<Fields>;
   @OneToMany(() => Topic, (topic) => topic.category)
   topics: Topic[];
 }

@@ -1,5 +1,6 @@
 import { ApiError } from "../utils/ApiError.js";
 import { learningRepository, levelRepository } from "../utils/repository.js";
+import { ingestLearning } from "./learningIngestion.service.js";
 
 export class learningService {
   static createLearning = async (
@@ -18,7 +19,9 @@ export class learningService {
       order,
       level,
     });
-    return await learningRepository.save(learning);
+    const savedLearning= await learningRepository.save(learning);
+    await ingestLearning(savedLearning.id);
+    return savedLearning;
   };
   static getAllLearning = async (id: string) => {
     const level = await levelRepository.findOne({ where: { id } });
@@ -58,7 +61,9 @@ export class learningService {
     learning.title = title;
     learning.content = content;
     learning.order = order;
-    return await learningRepository.save(learning);
+    const updatedLearning= await learningRepository.save(learning);
+    await ingestLearning(updatedLearning.id);
+    return updatedLearning;
   };
   static getContents = async () => {
     return await learningRepository.find({

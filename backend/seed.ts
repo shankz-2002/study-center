@@ -8,6 +8,7 @@ import { portScanningData } from "./src/seed/port-scanning.js";
 import { networkProtocolVulnerabilitiesData } from "./src/seed/network-protocol-vulnerabilities.js";
 import { introductionToAgricultureData } from "./src/seed/introduction-to-agriculture.js";
 import { typesOfFarmingData } from "./src/seed/types-of-farming.js";
+import { ingestLearning } from "./src/service/learningIngestion.service.js";
 
 const topics = [
   xssData,
@@ -18,7 +19,7 @@ const topics = [
   networkProtocolVulnerabilitiesData,
   introductionToAgricultureData,
   typesOfFarmingData,
-]
+];
 
 async function seed() {
   try {
@@ -94,12 +95,14 @@ async function seed() {
 
         // 6. Insert Learning content
         for (const learning of levelData.learning) {
-          await learningRepo.save({
+          const savedLearning = await learningRepo.save({
             title: learning.title,
             content: learning.content,
             order: learning.order,
             level: { id: (level as any).id },
           });
+
+          await ingestLearning(savedLearning.id);
         }
 
         // 7. Insert Questions

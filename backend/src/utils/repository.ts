@@ -2,6 +2,7 @@ import { AppDataSource } from "../database/config.js";
 import { Category } from "../entity/category.js";
 import { Fields } from "../entity/fields.js";
 import { Learning } from "../entity/learning.js";
+import { LearningChunk } from "../entity/learningChunk.js";
 import { Level } from "../entity/level.js";
 import { UserLevelProgress } from "../entity/levelProgress.js";
 import { PasswordResetToken } from "../entity/passwordReset.js";
@@ -20,3 +21,4 @@ export const questionRepository = AppDataSource.getRepository(Question);
 export const progressRepository=AppDataSource.getRepository(UserLevelProgress);
 export const userTopicCompletionRepository=AppDataSource.getRepository(UserTopicCompletion);
 export const resetTokenRepository=AppDataSource.getRepository(PasswordResetToken);
+export const chunkRepository=AppDataSource.getRepository(LearningChunk)
