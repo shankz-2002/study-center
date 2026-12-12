@@ -12,6 +12,7 @@ import { Question } from "../entity/question.js";
 import { UserLevelProgress } from "../entity/levelProgress.js";
 import { UserTopicCompletion } from "../entity/userTopicCompletion.js";
 import { PasswordResetToken } from "../entity/passwordReset.js";
+import { LearningChunk } from "../entity/learningChunk.js";
 
 const isNeon = Boolean(process.env.DATABASE_URL);
 
@@ -48,5 +49,6 @@ export const AppDataSource = new DataSource({
     UserLevelProgress,
     UserTopicCompletion,
     PasswordResetToken,
+    LearningChunk
   ],
 });

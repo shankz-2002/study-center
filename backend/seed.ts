@@ -17,8 +17,8 @@ const topics = [
   portScanningData,
   networkProtocolVulnerabilitiesData,
   introductionToAgricultureData,
-  typesOfFarmingData
-];
+  typesOfFarmingData,
+]
 
 async function seed() {
   try {
