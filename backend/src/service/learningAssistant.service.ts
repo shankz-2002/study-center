@@ -63,30 +63,43 @@ export class learningAssistantService {
   // 2. RETRIEVAL: Find relevant learning chunks.
   static async retrieveRelevantChunks(
     question: string,
+    topicId: string,
+    levelId?: string,
   ): Promise<RetrievedChunk[]> {
     const questionEmbedding = await generateEmbedding(question);
 
     const vector = `[${questionEmbedding.join(",")}]`;
 
-    const chunks: RetrievedChunk[] = await AppDataSource.query(
-      `
-        SELECT
-          id,
-          content,
-          embedding <=> $1::vector AS distance
-        FROM learning_chunk
-        ORDER BY embedding <=> $1::vector
-        LIMIT 5
-      `,
-      [vector],
-    );
+    const query = `
+    SELECT
+      lc.id,
+      lc.content,
+      lc.embedding <=> $1::vector AS distance
+    FROM learning_chunk lc
+    INNER JOIN learning l ON l.id = lc."learningId"
+    INNER JOIN level lv ON lv.id = l."levelId"
+    WHERE lv."topicId" = $2
+    ${levelId ? "AND lv.id = $3" : ""}
+    ORDER BY lc.embedding <=> $1::vector
+    LIMIT 5
+  `;
 
-    return chunks;
+    const parameters = levelId ? [vector, topicId, levelId] : [vector, topicId];
+
+    return AppDataSource.query(query, parameters);
   }
 
   // 3. GENERATION: Generate an answer using retrieved context.
-  static async generateLearningAnswer(question: string): Promise<string> {
-    const retrievedChunks = await this.retrieveRelevantChunks(question);
+  static async generateLearningAnswer(
+    question: string,
+    topicId: string,
+    levelId?: string,
+  ): Promise<string> {
+    const retrievedChunks = await this.retrieveRelevantChunks(
+      question,
+      topicId,
+      levelId,
+    );
 
     if (retrievedChunks.length === 0) {
       throw new ApiError(

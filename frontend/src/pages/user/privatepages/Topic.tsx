@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import type { Level } from "../../../types/Level";
 import { useNavigate, useParams } from "react-router-dom";
@@ -27,6 +26,7 @@ import LevelSideBar from "../../../components/user/LevelSideBar";
 import type { UserTopicCompletion } from "../../../types/Topic";
 import TopicCompletion from "../../../components/user/TopicCompletion";
 import { checkTopicCompletion } from "../../../services/topic";
+import LearningAssistant from "../../../components/user/LearningAssistant";
 
 function Topic() {
   const [loading, setLoading] = useState(false);
@@ -222,9 +222,7 @@ function Topic() {
           pb: { xs: 8, md: 10 },
         }}
       >
-        <Box sx={{ px: { xs: 2, md: 4 }, mb: 2 }}>
-          {backButton}
-        </Box>
+        <Box sx={{ px: { xs: 2, md: 4 }, mb: 2 }}>{backButton}</Box>
 
         <Box
           sx={{
@@ -292,9 +290,7 @@ function Topic() {
       }}
     >
       {/* Back link */}
-      <Box sx={{ px: { xs: 2, md: 4 }, mb: 2 }}>
-        {backButton}
-      </Box>
+      <Box sx={{ px: { xs: 2, md: 4 }, mb: 2 }}>{backButton}</Box>
 
       {/* Two-column layout */}
       <Box
@@ -462,12 +458,11 @@ function Topic() {
                 textAlign: "center",
               }}
             >
-              <Typography color="text.secondary">
-                No level selected.
-              </Typography>
+              <Typography color="text.secondary">No level selected.</Typography>
             </Box>
           )}
         </Box>
+        <LearningAssistant topicId={id!} levelId={selectedLevel?.id} />
       </Box>
     </Box>
   );

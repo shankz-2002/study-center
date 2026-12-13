@@ -4,8 +4,8 @@ import {  learningAssistantService } from "../service/learningAssistant.service.
 
 export class learningAssistantController {
   static askLearningAssistant = async (req: AuthRequest, res: Response) => {
-    const { question } = req.body;
-    const answer = await learningAssistantService.generateLearningAnswer(question);
+    const { question,levelId,topicId } = req.body;
+    const answer = await learningAssistantService.generateLearningAnswer(question,topicId,levelId);
     res.status(200).json({
       success: true,
       answer,
